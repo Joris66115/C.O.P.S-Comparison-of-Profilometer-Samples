@@ -13,6 +13,18 @@ def test_version(capsys):
     assert capsys.readouterr().out.strip() == f"cops {__version__}"
 
 
+def test_no_command_shows_menu(monkeypatch, capsys):
+    import profilometer_comparison.__main__ as cli
+    monkeypatch.setattr("builtins.input", lambda prompt: "q")
+    assert main([]) == 0
+    assert "1  Prepare" in capsys.readouterr().out
+    called = []
+    monkeypatch.setattr(cli, "cmd_view", lambda args: called.append(args.cache) or 0)
+    monkeypatch.setattr("builtins.input", lambda prompt: "2")
+    assert main([]) == 0
+    assert called == [None]  # 'view' without a folder: chosen with a dialog
+
+
 def test_prepare_command(tmp_path, data_dir, capsys):
     before, after = tmp_path / "before", tmp_path / "after"
     before.mkdir()

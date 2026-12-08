@@ -1,4 +1,5 @@
-"""Command-line interface: python -m profilometer_comparison {prepare,view,make-colourmap}."""
+"""Command-line interface: python -m profilometer_comparison {prepare,view,export-groups,make-colourmap};
+without a command, a menu."""
 from __future__ import annotations
 
 import argparse
@@ -112,7 +113,35 @@ def cmd_make_colourmap(args) -> int:
     return 0
 
 
+MENU = """
+C.O.P.S. (Comparison of Profilometer Samples)
+
+  1  Prepare: align and compare a BEFORE and an AFTER folder
+  2  View the results of a comparison
+  3  Plain side-by-side view of two folders (any image type)
+  q  Quit
+"""
+
+
+def menu() -> int:
+    print(MENU)
+    choice = input("Choose 1, 2, 3 or q: ").strip().lower()
+    if choice == "1":
+        return main(["prepare"])
+    if choice == "2":
+        return main(["view"])
+    if choice == "3":
+        before = _ask_dir("Select the BEFORE folder")
+        after = _ask_dir("Select the AFTER folder")
+        return main(["view", "--before", str(before), "--after", str(after)])
+    return 0
+
+
 def main(argv=None) -> int:
+    if argv is None:
+        argv = sys.argv[1:]
+    if not argv:  # 'cops' on its own: the menu
+        return menu()
     parser = argparse.ArgumentParser(prog="cops",
                                      description=f"{FULL_NAME}: compare before/after profilometer exports.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")

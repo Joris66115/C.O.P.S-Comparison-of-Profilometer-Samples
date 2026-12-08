@@ -20,7 +20,7 @@ Or, with [uv](https://docs.astral.sh/uv/) installed, run it straight from GitHub
 uvx --from git+https://github.com/Joris66115/C.O.P.S-Comparison-of-Profilometer-Samples cops
 ```
 
-A menu offers the three steps below, and folders are chosen with dialogs. Each dialog opens one level above the folder you chose last (remembered in `~/.config/cops/last-folder.json`), so neighbouring before, after and results folders are close at hand. `run.py` also accepts all commands and options shown under Usage, for example `python3 run.py view RESULTS`.
+A menu offers the three steps below, and folders are chosen with dialogs. Each dialog opens one level above the folder you chose last (remembered in `~/.config/cops/last-folder.json`), so neighbouring before, after and results folders are close at hand. `run.py` also accepts all commands and options shown under Usage, for example `python3 run.py view RESULTS`. The installed `cops` command (and `uv run cops`) works the same way: on its own it shows the menu.
 
 ## Installation (optional)
 
