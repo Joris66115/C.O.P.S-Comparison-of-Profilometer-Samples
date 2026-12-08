@@ -38,7 +38,12 @@ The commands below use `python` for `~/.venvs/cops/bin/python`.
 **With uv instead:** in the cloned folder, `uv run cops …` (and `uv run pytest`) creates the environment and installs everything on first use. The exact package versions are pinned in `uv.lock`, so every installation gets the same versions as the release.
 
 
-**macOS tip:** keep the virtual environment **outside** folders synced by iCloud (such as Desktop and Documents). iCloud can mark files there as hidden, and Python 3.13 then skips the file that makes the package importable (`ModuleNotFoundError: No module named 'profilometer_comparison'`). uv puts its environment in `.venv` inside the project folder by default; to keep it outside iCloud, add `export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/cops"` to `~/.zshrc`.
+**macOS tip:** keep the virtual environment **outside** folders synced by iCloud (such as Desktop and Documents). iCloud can mark files there as hidden, and Python 3.13 then skips the file that makes the package importable (`ModuleNotFoundError: No module named 'profilometer_comparison'`). uv puts its environment in `.venv` inside the project folder; to keep it outside iCloud for this project only, make `.venv` a link to a folder elsewhere, once, in the cloned folder:
+
+```bash
+uv venv ~/.venvs/cops
+ln -s ~/.venvs/cops .venv
+```
 
 ## Input
 
