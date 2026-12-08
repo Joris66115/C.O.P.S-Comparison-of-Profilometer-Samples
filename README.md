@@ -14,6 +14,12 @@ Requires Python 3.10 or newer with tkinter (included in the python.org installer
 python3 path/to/C.O.P.S-Comparison-of-Profilometer-Samples/run.py
 ```
 
+Or, with [uv](https://docs.astral.sh/uv/) installed, run it straight from GitHub without cloning or installing anything (uv fetches Python, numpy and Pillow itself; add `@v1.7.2` to the URL to run an exact release):
+
+```bash
+uvx --from git+https://github.com/Joris66115/C.O.P.S-Comparison-of-Profilometer-Samples cops
+```
+
 A menu offers the three steps below, and folders are chosen with dialogs. Each dialog opens one level above the folder you chose last (remembered in `~/.config/cops/last-folder.json`), so neighbouring before, after and results folders are close at hand. `run.py` also accepts all commands and options shown under Usage, for example `python3 run.py view RESULTS`.
 
 ## Installation (optional)
@@ -29,7 +35,10 @@ python3 -m venv ~/.venvs/cops
 
 The commands below use `python` for `~/.venvs/cops/bin/python`.
 
-**macOS tip:** keep the virtual environment **outside** folders synced by iCloud (such as Desktop and Documents). iCloud can mark files there as hidden, and Python 3.13 then skips the file that makes the package importable (`ModuleNotFoundError: No module named 'profilometer_comparison'`).
+**With uv instead:** in the cloned folder, `uv run cops …` (and `uv run pytest`) creates the environment and installs everything on first use. The exact package versions are pinned in `uv.lock`, so every installation gets the same versions as the release.
+
+
+**macOS tip:** keep the virtual environment **outside** folders synced by iCloud (such as Desktop and Documents). iCloud can mark files there as hidden, and Python 3.13 then skips the file that makes the package importable (`ModuleNotFoundError: No module named 'profilometer_comparison'`). uv puts its environment in `.venv` inside the project folder by default; to keep it outside iCloud, add `export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/cops"` to `~/.zshrc`.
 
 ## Input
 
@@ -196,6 +205,8 @@ The rotation search adds about 7 s per sample; a full-resolution pair takes abou
 pip install -e ".[dev]"
 pytest
 ```
+
+or, with uv: `uv run pytest`.
 
 The tests use small crops of real measurements in `tests/data/`.
 
